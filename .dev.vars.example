@@ -12,8 +12,7 @@ IG_ACCESS_TOKEN=
 IG_BUSINESS_ID=
 
 # Optional overrides (defaults shown):
-# Only posts whose caption contains this hashtag are returned. Leave empty
-# to return every post from the account (no hashtag filter).
-# IG_HASHTAG=
+# Only posts whose caption contains this hashtag are returned.
+# IG_HASHTAG=MyPlaygroundMoment
 # Public handle used for the "see more" link in the UI.
 # IG_TARGET_USERNAME=

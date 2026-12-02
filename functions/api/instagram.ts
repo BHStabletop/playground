@@ -1,8 +1,8 @@
 interface Env {
   IG_ACCESS_TOKEN: string;
   IG_BUSINESS_ID: string;
-  // Optional: only return posts whose caption contains this hashtag.
-  // Leave unset/empty to return every post from the account.
+  // Optional override: only posts whose caption contains this hashtag are returned
+  // (default: MyPlaygroundMoment).
   IG_HASHTAG?: string;
 }
 
@@ -29,8 +29,8 @@ export const onRequestGet: PagesFunction<Env> = async ({ env, request }) => {
     return jsonResponse({ error: "not_configured", posts: [] }, 501);
   }
 
-  // Optional hashtag filter — empty/unset means "return all posts".
-  const hashtag = (env.IG_HASHTAG || "").replace(/^#/, "").toLowerCase();
+  // Only show posts tagged with this hashtag (case-insensitive).
+  const hashtag = (env.IG_HASHTAG || "MyPlaygroundMoment").replace(/^#/, "").toLowerCase();
 
   // Fetch the linked account's own media directly. The IG_BUSINESS_ID account is
   // owned by us (connected via its Facebook Page), so instagram_basic is enough —
