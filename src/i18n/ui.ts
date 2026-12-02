@@ -42,6 +42,8 @@ export const ui = {
     // Slider
     "slider.prev": "Zurück",
     "slider.next": "Weiter",
+    "feed.prev": "Vorherige Instagram-Beiträge",
+    "feed.next": "Weitere Instagram-Beiträge",
 
     // Kontakt
     "contact.email": "hallo@playground.example",
@@ -106,6 +108,8 @@ export const ui = {
 
     "slider.prev": "Previous",
     "slider.next": "Next",
+    "feed.prev": "Previous Instagram posts",
+    "feed.next": "More Instagram posts",
 
     "contact.email": "hallo@playground.example",
 
