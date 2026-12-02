@@ -37,23 +37,32 @@ export const onRequestGet: PagesFunction<Env> = async ({ env, request }) => {
   // no business_discovery (that is only for other people's public accounts and
   // needs a separate, approved app permission).
   const fields = "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,like_count,comments_count";
-  const apiUrl =
+  // The account posts for several brands, so hashtag posts can be far back in the
+  // timeline. Follow the API's paging links to scan the newest MAX_PAGES × 100 posts.
+  const MAX_PAGES = 4;
+  let nextUrl: string | undefined =
     `https://graph.facebook.com/v21.0/${env.IG_BUSINESS_ID}/media` +
-    `?fields=${encodeURIComponent(fields)}&limit=50&access_token=${encodeURIComponent(env.IG_ACCESS_TOKEN)}`;
+    `?fields=${encodeURIComponent(fields)}&limit=100&access_token=${encodeURIComponent(env.IG_ACCESS_TOKEN)}`;
 
-  let upstream: Response;
-  try {
-    upstream = await fetch(apiUrl);
-  } catch {
-    return jsonResponse({ error: "upstream_unreachable", posts: [] }, 502);
+  const allMedia: InstagramMedia[] = [];
+  for (let page = 0; page < MAX_PAGES && nextUrl; page++) {
+    let upstream: Response;
+    try {
+      upstream = await fetch(nextUrl);
+    } catch {
+      if (page === 0) return jsonResponse({ error: "upstream_unreachable", posts: [] }, 502);
+      break;
+    }
+
+    if (!upstream.ok) {
+      if (page === 0) return jsonResponse({ error: "upstream_error", posts: [] }, 502);
+      break;
+    }
+
+    const data: any = await upstream.json();
+    allMedia.push(...(data?.data ?? []));
+    nextUrl = data?.paging?.next;
   }
-
-  if (!upstream.ok) {
-    return jsonResponse({ error: "upstream_error", posts: [] }, 502);
-  }
-
-  const data: any = await upstream.json();
-  const allMedia: InstagramMedia[] = data?.data ?? [];
 
   const filtered = hashtag
     ? allMedia.filter(
