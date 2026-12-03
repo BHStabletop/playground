@@ -53,9 +53,13 @@ export const brand = {
   },
   video: {
     heading: { de: "Neuheiten Video", en: "New Arrivals Video" } satisfies Copy,
-    label: {
-      de: "Platzhalter für das Neuheiten-Video",
-      en: "Placeholder for the new arrivals video",
+    youtubeId: "oz9Gu4pBmWo",
+    title: { de: "Playground Neuheiten 2026", en: "Playground New Arrivals 2026" } satisfies Copy,
+    consentText: {
+      de: "Dieses Video wird von YouTube (Google) bereitgestellt. Es wird erst geladen, wenn Sie in den Cookie-Einstellungen zustimmen. Erst dann werden Daten an YouTube übertragen.",
+      en: "This video is provided by YouTube (Google). It will only load once you agree in the cookie settings. Only then is data transferred to YouTube.",
     } satisfies Copy,
+    consentCta: { de: "Cookie-Einstellungen öffnen", en: "Open cookie settings" } satisfies Copy,
+    privacyLink: { de: "Mehr in der Datenschutzerklärung", en: "More in our privacy policy" } satisfies Copy,
   },
 };
