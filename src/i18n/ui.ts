@@ -38,6 +38,7 @@ export const ui = {
     "home.contact.body":
       "Sie haben eine Idee oder ein Tischbild im Kopf, das Ihre Handschrift trägt? Lassen Sie uns darüber sprechen. Ob neue Kollektion, Mix & Match oder die passende Bühne für Ihre Gerichte – wir zeigen Ihnen die Möglichkeiten, die Komposition bleibt bei Ihnen.",
     "home.contact.cta": "Kontakt aufnehmen",
+    "home.contact.ctaPartner": "Ansprechpartner finden",
 
     // Slider
     "slider.prev": "Zurück",
@@ -105,6 +106,7 @@ export const ui = {
     "home.contact.body":
       "Do you have an idea or a table setting in mind that carries your signature? Let’s talk about it. Whether a new collection, mix & match or the right stage for your dishes – we show you the possibilities, the composition stays yours.",
     "home.contact.cta": "Get in touch",
+    "home.contact.ctaPartner": "Find a contact person",
 
     "slider.prev": "Previous",
     "slider.next": "Next",

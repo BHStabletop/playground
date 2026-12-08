@@ -46,7 +46,10 @@ const path = (p: string) => getLocalizedPath(p, lang);
 <Split heading={t("home.contact.heading")} id="kontakt" bleed>
   <img class="pg-home__stage" src="/images/home-contact.jpg" alt="" loading="lazy" />
   <p class="pg-lead pg-home__contact">{t("home.contact.body")}</p>
-  <a class="pg-btn" href={`mailto:${t("contact.email")}`}>{t("home.contact.cta")}</a>
+  <div class="pg-home__contact-actions">
+    <a class="pg-btn" href="https://www.bhs-tabletop.com/de-de/kontakt/#/" target="_blank" rel="noopener noreferrer">{t("home.contact.cta")}</a>
+    <a class="pg-btn" href="https://www.bhs-tabletop.com/de-de/kontakt-beratung/ansprechpartner/#/" target="_blank" rel="noopener noreferrer">{t("home.contact.ctaPartner")}</a>
+  </div>
 </Split>
 
 <style>
@@ -94,5 +97,10 @@ const path = (p: string) => getLocalizedPath(p, lang);
   }
   .pg-home__contact {
     margin: clamp(32px, 4vw, 56px) 0 48px;
+  }
+  .pg-home__contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
   }
 </style>
