@@ -101,7 +101,10 @@ const t = useTranslations(getLangFromUrl(Astro.url));
 </style>
 
 <script>
-  type Post = { mediaUrl?: string; permalink: string; caption?: string };
+  type Post = { id: string; mediaUrl?: string; permalink: string; caption?: string };
+
+  // Images come from our own domain (functions/api/instagram-image), so visitors never connect to Instagram's CDN.
+  const imageUrl = (post: Post) => `/api/instagram-image/${post.id}`;
 
   const feed = document.querySelector<HTMLElement>("[data-feed]");
   const tiles = feed ? [...feed.querySelectorAll<HTMLAnchorElement>(".pg-wall__tile")] : [];
@@ -117,7 +120,7 @@ const t = useTranslations(getLangFromUrl(Astro.url));
       tile.removeAttribute("tabindex");
       tile.removeAttribute("aria-hidden");
       tile.setAttribute("aria-label", post.caption?.slice(0, 120) || "Instagram");
-      tile.style.backgroundImage = `url("${post.mediaUrl}")`;
+      tile.style.backgroundImage = `url("${imageUrl(post)}")`;
     });
   };
 
@@ -128,7 +131,7 @@ const t = useTranslations(getLangFromUrl(Astro.url));
           new Promise<void>((resolve) => {
             const img = new Image();
             img.onload = img.onerror = () => resolve();
-            img.src = posts[(start + i) % posts.length].mediaUrl!;
+            img.src = imageUrl(posts[(start + i) % posts.length]);
           }),
       ),
     );

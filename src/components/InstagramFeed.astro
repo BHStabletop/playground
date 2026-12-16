@@ -125,7 +125,8 @@ const t = useTranslations(lang);
         link.rel = "noopener noreferrer";
 
         const img = document.createElement("img");
-        img.src = post.mediaUrl;
+        // Served from our own domain (functions/api/instagram-image), so visitors never connect to Instagram's CDN.
+        img.src = `/api/instagram-image/${post.id}`;
         img.alt = post.caption ? post.caption.slice(0, 140) : "";
         img.loading = "lazy";
 
