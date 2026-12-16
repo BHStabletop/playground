@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://playground-2eu.pages.dev/sitemap.xml

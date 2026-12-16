@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import SeoMeta from "../components/SeoMeta.astro";
 import CookieBanner from "../components/CookieBanner.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -25,6 +26,7 @@ const { title = t("site.title"), description = t("site.description") } = Astro.p
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <SeoMeta {title} {description} {lang} siteName="PLAYGROUND" />
 
 
     {
